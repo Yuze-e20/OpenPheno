@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 
@@ -38,7 +39,7 @@ def f1_at_top_fraction(labels: np.ndarray, scores: np.ndarray, positive_rate: fl
     labels = labels.astype(int)
     if len(labels) == 0:
         return float("nan")
-    n_pred_pos = int(round(len(labels) * positive_rate))
+    n_pred_pos = int(np.ceil(len(labels) * positive_rate))
     n_pred_pos = min(max(n_pred_pos, 1), len(labels))
     order = np.argsort(-scores, kind="mergesort")
     pred = np.zeros(len(labels), dtype=int)
@@ -70,6 +71,22 @@ def bootstrap_ci(values: Iterable[float], n_bootstrap: int = 1000, seed: int = 0
     return float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))
 
 
+@lru_cache(maxsize=4)
+def fewshot_support_positive_rate(fraction: str) -> float:
+    """Pooled observed-label prevalence, counting each support compound once."""
+    data_dir = Path(__file__).resolve().parents[1] / "data" / "Broad-270" / "assay_splits"
+    support = pd.read_csv(
+        data_dir / "fewshotold" / fraction / "train_data.csv",
+        usecols=["Compound SMILES"],
+    )["Compound SMILES"].unique()
+    labels = pd.read_csv(data_dir / "assay_test.csv").set_index("smiles")
+    support_labels = labels.loc[support]
+    observed = int(support_labels.count().sum())
+    if observed == 0:
+        raise ValueError(f"No observed labels in the {fraction} few-shot support set")
+    return float(support_labels.sum().sum() / observed)
+
+
 def infer_f1_positive_rate(path: Path, override: float | None = None) -> float:
     if override is not None:
         return float(override)
@@ -81,7 +98,16 @@ def infer_f1_positive_rate(path: Path, override: float | None = None) -> float:
         return CHEMBL209_F1_POSITIVE_RATE
     if "setting1_openpheno_270" in name:
         return BROAD270_ALL_F1_POSITIVE_RATE
-    if parent == "fewshot" or "setting2" in name or "setting3_broad" in name:
+    if parent == "fewshot":
+        match = re.search(r"(1e-1|0\.1|100|10|1|0)%logits\.csv$", name)
+        if match is None:
+            raise ValueError(f"Cannot determine few-shot support fraction from {path.name}")
+        fraction = match.group(1)
+        if fraction == "0":
+            return BROAD270_TRAIN_ASSAY_F1_POSITIVE_RATE
+        fraction = "0.1" if fraction == "1e-1" else fraction
+        return fewshot_support_positive_rate(fraction + "%")
+    if "setting2" in name or "setting3_broad" in name:
         return BROAD270_TRAIN_ASSAY_F1_POSITIVE_RATE
     return BROAD270_TRAIN_ASSAY_F1_POSITIVE_RATE
 
