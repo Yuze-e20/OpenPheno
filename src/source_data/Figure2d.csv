@@ -1,0 +1,14 @@
+Method,AUROC_gt_0.9,AUROC_gt_0.7,AUROC_gt_0.7_le_0.9
+Cell count,64,103,39
+ResNet,68,119,51
+DenseNet,61,121,60
+GapNet,63,117,54
+MIL-Net,61,105,44
+M-CNN,57,105,48
+SC-CNN,61,109,48
+FNN,55,90,35
+CLOOME,57,109,52
+CellProfiler,35,84,49
+Vision Encoder(CLIP+DINO),61,109,48
+SMILES Encoder(CLIP+DINO),2,112,110
+OpenPheno,63,136,73

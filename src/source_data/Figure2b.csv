@@ -1,0 +1,14 @@
+Method,mean_AUROC
+Cell count,0.70
+ResNet,0.73
+DenseNet,0.73
+GapNet,0.73
+MIL-Net,0.71
+M-CNN,0.71
+SC-CNN,0.71
+FNN,0.68
+CLOOME,0.71
+CellProfiler,0.66
+Vision Encoder(CLIP+DINO),0.72
+SMILES Encoder(CLIP+DINO),0.67
+OpenPheno,0.76

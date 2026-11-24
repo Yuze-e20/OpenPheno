@@ -1,0 +1,14 @@
+Method,mean_AUROC
+Cell count,0.6
+ResNet,0.634641707673978
+Independent Modality(CS),0.63
+Independent Modality(MO),0.64
+Independent Modality(GE),0.59
+LateFusion(CS+MO),0.66
+LateFusion(GE+MO),0.65
+LateFusion(CS+GE),0.65
+LateFusion(CS+MO+GE),0.67
+Vision Encoder(CLIP+DINO),0.6502251852943445
+SMILES Encoder(CLIP+DINO),0.6288757232567996
+Cloome,0.6469117627906744
+OpenPheno,0.7067959360893095

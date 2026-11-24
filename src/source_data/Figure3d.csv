@@ -1,0 +1,17 @@
+category,method,mean_AUROC
+Cell,OpenPheno,0.7887499573383211
+Biochemical,OpenPheno,0.6530834941989768
+Bacterial,OpenPheno,0.7330114979793318
+Fungal & Yeast,OpenPheno,0.786768860270848
+Cell,Nearest assay transfer,0.6476705687077067
+Biochemical,Nearest assay transfer,0.5696357909530667
+Bacterial,Nearest assay transfer,0.7153261515599355
+Fungal & Yeast,Nearest assay transfer,0.5452559763221527
+Cell,Cell-count transfer,0.6001448063692356
+Biochemical,Cell-count transfer,0.5323647603858471
+Bacterial,Cell-count transfer,0.6040434223775479
+Fungal & Yeast,Cell-count transfer,0.5078659936196701
+Cell,Random,0.5
+Biochemical,Random,0.5
+Bacterial,Random,0.5
+Fungal & Yeast,Random,0.5

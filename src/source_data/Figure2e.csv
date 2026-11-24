@@ -1,0 +1,14 @@
+Method,AUROC_gt_0.9,AUROC_gt_0.7,AUROC_gt_0.7_le_0.9
+Cell count,16,72,56
+ResNet,17,94,77
+Independent Modality(CS),22,88,66
+Independent Modality(MO),28,83,55
+Independent Modality(GE),22,57,35
+LateFusion(CS+MO),29,99,70
+LateFusion(GE+MO),29,86,57
+LateFusion(CS+GE),24,87,63
+LateFusion(CS+MO+GE),28,96,68
+Vision Encoder(CLIP+DINO),18,105,87
+SMILES Encoder(CLIP+DINO),25,98,73
+Cloome,10,95,85
+OpenPheno,38,143,105
